@@ -1,84 +1,86 @@
-// SPEED FORMULA — interactions
-// No dependencies. Scroll reveal, nav state, animated counters, hero parallax.
+/* SPEED FORMULA — SF 16 interactions:
+   loader, nav state, scroll reveal, hero parallax, race-line draw. */
 (function () {
-  'use strict';
+  "use strict";
 
-  // --- Scroll reveal ---
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  /* Loader: fade out shortly after the page loads. */
+  var loader = document.getElementById("loader");
+  function hideLoader() {
+    if (loader) loader.classList.add("done");
   }
+  window.addEventListener("load", function () {
+    window.setTimeout(hideLoader, 900);
+  });
+  /* Safety: never trap the user behind the loader. */
+  window.setTimeout(hideLoader, 3500);
 
-  // --- Nav background on scroll ---
-  var nav = document.querySelector('.nav');
+  /* Nav: solid background once scrolled. */
+  var nav = document.getElementById("nav");
   function onScrollNav() {
-    if (window.scrollY > 40) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+    if (nav) nav.classList.toggle("scrolled", window.scrollY > 40);
   }
-  window.addEventListener('scroll', onScrollNav, { passive: true });
+  window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
-  // --- Animated stat counters ---
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-target'));
-    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var duration = 1400;
-    var start = null;
-    function step(timestamp) {
-      if (!start) start = timestamp;
-      var progress = Math.min((timestamp - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll('.count');
-  if ('IntersectionObserver' in window) {
-    var counterObserver = new IntersectionObserver(function (entries) {
+  /* Scroll reveal. */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          animateCount(entry.target);
-          counterObserver.unobserve(entry.target);
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { counterObserver.observe(el); });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
   } else {
-    counters.forEach(function (el) {
-      el.textContent = el.getAttribute('data-target');
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Hero parallax: image drifts down slightly as you scroll. */
+  var heroImg = document.getElementById("hero-img");
+  var hero = document.getElementById("hero");
+  function onScrollHero() {
+    if (!heroImg || !hero) return;
+    var y = window.scrollY;
+    if (y < window.innerHeight * 1.2) {
+      heroImg.style.transform = "scale(1.04) translateY(" + y * 0.18 + "px)";
+    }
+  }
+  window.addEventListener("scroll", onScrollHero, { passive: true });
+
+  /* Subtle mouse parallax on the hero title. */
+  var heroTitle = document.querySelector(".hero-title");
+  if (hero && heroTitle) {
+    hero.addEventListener("mousemove", function (e) {
+      var dx = (e.clientX / window.innerWidth - 0.5) * 10;
+      var dy = (e.clientY / window.innerHeight - 0.5) * 6;
+      heroTitle.style.translate = dx + "px " + dy + "px";
     });
   }
 
-  // --- Hero car parallax (subtle, desktop only) ---
-  var heroCar = document.querySelector('.hero-car');
-  var finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (heroCar && finePointer) {
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(function () {
-          var y = window.scrollY;
-          if (y < window.innerHeight) {
-            heroCar.style.transform = 'translateY(' + y * 0.08 + 'px)';
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
+  /* Race line: draw it when the track section scrolls into view. */
+  var raceLine = document.querySelector(".race-line");
+  var racePath = document.getElementById("race-path");
+  if (raceLine && racePath && "IntersectionObserver" in window) {
+    try {
+      var len = racePath.getTotalLength();
+      racePath.style.strokeDasharray = String(len);
+      racePath.style.strokeDashoffset = String(len);
+    } catch (err) {
+      /* getTotalLength unavailable: CSS fallback dasharray applies. */
+    }
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          raceLine.classList.add("drawn");
+          rio.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    rio.observe(raceLine);
+  } else if (raceLine) {
+    raceLine.classList.add("drawn");
   }
 })();
