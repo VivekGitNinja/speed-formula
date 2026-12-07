@@ -4,121 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPEED FORMULA — SF 16 | Pure Racing, Perfected</title>
-  <meta name="description" content="SPEED FORMULA SF 16 — a cinematic Formula 1 showcase. Top speed 352 km/h, 1000+ HP hybrid power, 0–100 in 2.5 seconds. Built for the love of speed.">
+  <meta name="description" content="Speed Formula SF 16 — a cinematic Formula 1 showcase. Speed, heritage, the car, the driver and the track.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="logo" href="#top">SPEED<span>FORMULA</span></a>
-    <nav class="nav-links">
-      <a href="#car">THE CAR</a>
-      <a href="#specs">SPECS</a>
-      <a href="#driver">THE DRIVER</a>
+
+  <!-- LOADER (matches the reel's red loading screen) -->
+  <div id="loader" aria-hidden="true">
+    <span class="loader-text">Loading experience...</span>
+    <div class="loader-logo">SF 16</div>
+    <img class="loader-car" src="assets/hero-burnout.webp" alt="">
+  </div>
+
+  <!-- NAV -->
+  <header id="nav">
+    <a class="nav-logo" href="#hero">SF&nbsp;16</a>
+    <nav aria-label="Main navigation">
+      <a href="#hero">Home</a>
+      <a href="#showcase">Products</a>
+      <a href="#track">Racing</a>
+      <a href="#driver">About</a>
     </nav>
-    <a class="nav-cta" href="#car">SF 16</a>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="hero-kicker reveal">FORMULA 1 &middot; 2026 SEASON</p>
-      <h1 class="hero-title">
-        <span class="line reveal">SPEED</span>
-        <span class="line outline reveal">FORMULA</span>
-      </h1>
-      <p class="hero-sub reveal">Pure racing, perfected. One machine. One driver. One obsession — speed.</p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#car">Explore the SF 16</a>
-        <a class="btn btn-ghost" href="#driver">Meet the Driver</a>
-      </div>
+  <!-- 1. HERO -->
+  <section id="hero">
+    <div class="hero-media">
+      <img id="hero-img" src="assets/hero-burnout.webp" alt="SF 16 Formula 1 car doing a burnout on a red studio floor">
     </div>
-    <div class="hero-car">
-      <img src="assets/hero.webp" alt="Red Formula 1 race car speeding on a night track" fetchpriority="high">
-      <p class="car-tag">SF 16</p>
+    <div class="hero-shade"></div>
+    <h1 class="hero-title"><span>Speed</span><span>Formula</span></h1>
+    <p class="hero-note">Performance, precision and passion — built for the love of speed.</p>
+    <div class="hero-model">
+      <span class="sf">SF 16</span>
+      <span class="sf-sub">Scuderia Formula &middot; 2026 Season</span>
     </div>
-    <div class="hero-strip">
-      <span>352 KM/H TOP SPEED</span>
-      <span class="dot">&middot;</span>
-      <span>1000+ HP</span>
-      <span class="dot">&middot;</span>
-      <span>0&ndash;100 IN 2.5 S</span>
-      <span class="dot">&middot;</span>
-      <span>HYBRID V6</span>
-    </div>
-    <a class="scroll-hint" href="#car" aria-label="Scroll to the car">&#8595;</a>
+    <a class="scroll-hint" href="#heritage"><span>Scroll</span><i></i></a>
   </section>
 
-  <!-- CAR SHOWCASE -->
-  <section class="showcase" id="car">
-    <div class="section-head reveal">
-      <p class="section-kicker">THE MACHINE</p>
-      <h2 class="section-title">SF <span>16</span></h2>
-      <p class="section-sub">Every line is drawn by the wind. Every gram fights for speed.</p>
+  <!-- 2. HERITAGE (black and white vintage) -->
+  <section id="heritage" class="reveal">
+    <img src="assets/vintage-bw.webp" alt="Vintage black and white open-wheel race car on a tree-lined circuit">
+    <div class="heritage-caption">
+      <span class="kicker">Heritage</span>
+      <p>Where it all began — the pursuit of speed.</p>
     </div>
+  </section>
+
+  <!-- 3. CAR SHOWCASE -->
+  <section id="showcase">
+    <h2 class="section-title reveal">Speed Formula</h2>
     <div class="showcase-car reveal">
-      <img src="assets/car-side.webp" alt="Red Formula 1 car in side profile on a deep red background" loading="lazy">
+      <img src="assets/car-side.webp" alt="SF 16 Formula 1 car, clean side profile on red">
     </div>
-    <div class="spec-grid" id="specs">
-      <article class="spec-card reveal">
-        <p class="spec-value"><span class="count" data-target="352">0</span><span class="unit"> km/h</span></p>
-        <p class="spec-label">Top Speed</p>
-        <p class="spec-note">Flat out, down the longest straight.</p>
-      </article>
-      <article class="spec-card reveal">
-        <p class="spec-value"><span class="count" data-target="1000">0</span><span class="unit">+ HP</span></p>
-        <p class="spec-label">Hybrid Power</p>
-        <p class="spec-note">1.6L turbo V6 with electric recovery.</p>
-      </article>
-      <article class="spec-card reveal">
-        <p class="spec-value"><span class="count" data-target="2.5" data-decimals="1">0</span><span class="unit"> s</span></p>
-        <p class="spec-label">0&ndash;100 km/h</p>
-        <p class="spec-note">Launch control. Full throttle. Gone.</p>
-      </article>
-      <article class="spec-card reveal">
-        <p class="spec-value"><span class="count" data-target="5">0</span><span class="unit"> G</span></p>
-        <p class="spec-label">Cornering Force</p>
-        <p class="spec-note">Downforce pins the car to the asphalt.</p>
-      </article>
+    <div class="showcase-model reveal">
+      <span class="sf">SF 16</span>
+      <span class="sf-sub">Engineered for the love of speed</span>
     </div>
-    <ul class="feature-list">
-      <li class="reveal"><strong>Aero, sculpted</strong><span>Front wing, floor and diffuser tuned in the wind tunnel.</span></li>
-      <li class="reveal"><strong>Carbon fibre monocoque</strong><span>798 kg of pure engineering. Nothing extra.</span></li>
-      <li class="reveal"><strong>DRS, on demand</strong><span>Rear wing opens on the straights for pure top speed.</span></li>
-    </ul>
-  </section>
-
-  <!-- DRIVER -->
-  <section class="driver" id="driver">
-    <div class="driver-photo reveal">
-      <img src="assets/driver.webp" alt="Formula 1 driver in a red racing suit holding a red helmet in the garage" loading="lazy">
-    </div>
-    <div class="driver-info">
-      <p class="section-kicker reveal">THE DRIVER</p>
-      <h2 class="section-title reveal">CHARLES</h2>
-      <p class="driver-quote reveal">&ldquo;You do not drive the car. You wear it. And when it is right, it disappears beneath you.&rdquo;</p>
-      <p class="driver-bio reveal">A racer since the karting days, Charles has spent his life chasing the perfect lap. Calm in the garage, relentless on the track — and fastest when it matters most.</p>
-      <div class="driver-stats">
-        <div class="driver-stat reveal"><p class="stat-num">8</p><p class="stat-label">Grand Prix Wins</p></div>
-        <div class="driver-stat reveal"><p class="stat-num">26</p><p class="stat-label">Pole Positions</p></div>
-        <div class="driver-stat reveal"><p class="stat-num">43</p><p class="stat-label">Podium Finishes</p></div>
+    <div class="split">
+      <div class="crest-panel reveal">
+        <img class="crest" src="assets/crest.webp" alt="Scuderia Formula crest — silver shield with a rearing horse">
+        <span class="crest-name">Scuderia Formula</span>
+        <span class="crest-sub">Est. 1950 &middot; Maranello Spirit</span>
+      </div>
+      <div class="driver-panel reveal">
+        <img src="assets/driver.webp" alt="Charles, driver of the SF 16, in a red racing suit holding his helmet">
+        <div class="driver-panel-caption">
+          <span class="dp-name">Charles</span>
+          <span class="dp-num">No. 16</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CLOSING -->
-  <section class="closing">
-    <h2 class="closing-title reveal">SEE IT. FEEL IT.<br><span>DRIVE IT.</span></h2>
-    <p class="closing-sub reveal">The SF 16 is not just a car. It is a statement — speed, in its purest form.</p>
-    <a class="btn btn-primary reveal" href="#top">Back to the Top</a>
+  <!-- 4. DRIVER -->
+  <section id="driver">
+    <div class="driver-bg">
+      <img src="assets/motion-blur.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="driver-inner">
+      <p class="driver-side left reveal">Charles Leclerc &mdash; No. 16<br>Monaco &middot; Since 2018</p>
+      <div class="helmet-card reveal">
+        <img src="assets/helmet.webp" alt="Red racing helmet, number 16">
+      </div>
+      <div class="mini-crests reveal" aria-hidden="true">
+        <img class="mini-crest" src="assets/crest.webp" alt="">
+        <img class="mini-crest" src="assets/crest.webp" alt="">
+        <img class="mini-crest" src="assets/crest.webp" alt="">
+      </div>
+      <p class="driver-side right reveal">Driven by passion<br>Defined by precision</p>
+      <h2 class="driver-name">LECLERC</h2>
+    </div>
   </section>
 
-  <footer class="footer">
-    <p class="footer-logo">SPEED<span>FORMULA</span></p>
-    <p class="footer-note">A fan-made showcase website, built as a portfolio piece. Not affiliated with Formula 1, the FIA, or any team. All artwork is original.</p>
-    <p class="footer-links"><a href="#car">The Car</a><a href="#specs">Specs</a><a href="#driver">The Driver</a><a href="#top">Top</a></p>
-    <p class="footer-copy">&copy; 2026 Speed Formula. Built for the love of speed.</p>
+  <!-- 5. TRACK -->
+  <section id="track">
+    <div class="track-copy left reveal">
+      <p>Precision meets passion. Every detail engineered for the love of speed.</p>
+      <div class="lap">
+        <span>Lap Time 01</span>
+        <strong>1:43.222</strong>
+      </div>
+    </div>
+    <div class="track-visual reveal">
+      <img src="assets/track.webp" alt="SF 16 racing on track">
+      <svg class="race-line" viewBox="0 0 800 260" fill="none" aria-hidden="true">
+        <path id="race-path" d="M15 215 C110 130 170 225 255 145 C330 75 400 185 480 115 C555 55 630 145 785 85" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+        <circle id="race-dot" cx="785" cy="85" r="7" fill="#FFD400"/>
+      </svg>
+    </div>
+    <div class="track-copy right reveal">
+      <p>Driven by passion, defined by precision. Every second counts.</p>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer>
+    <div class="foot-title">Speed Formula</div>
+    <nav class="foot-links" aria-label="Footer navigation">
+      <a href="#hero">Home</a>
+      <a href="#showcase">The Car</a>
+      <a href="#heritage">Heritage</a>
+      <a href="#driver">Driver</a>
+      <a href="#track">Track</a>
+    </nav>
+    <p class="disclaimer">Fan-made concept website. Not affiliated with Formula 1, Scuderia Ferrari, or Charles Leclerc. All imagery is AI-generated original artwork.</p>
+    <p class="copy">&copy; 2026 Speed Formula</p>
   </footer>
 
   <script src="script.js"></script>
