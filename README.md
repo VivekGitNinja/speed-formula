@@ -1,42 +1,21 @@
-# SPEED FORMULA — SF 16
+# Speed Formula — SF 16
 
-A cinematic Formula 1 showcase website, built as a portfolio piece inspired by an Instagram reel ("Imagine showcasing a website like this in your portfolio").
+A cinematic Formula 1 showcase website, rebuilt 1:1 from the Instagram reel by @vivekvisualss ("Imagine showing this to your next client").
 
-**Live site:** https://vivekgitninja.github.io/speed-formula/
+**Live:** https://vivekgitninja.github.io/speed-formula/
 
-## What it is
+## Sections (in the reel's order)
 
-A dark, premium, red-themed single-page site for a fictional F1 machine, the **SF 16**:
+1. **Loader** — solid red screen, "SF 16" centred, "Loading experience..." top-left.
+2. **Hero** — deep red, huge slanted "SPEED FORMULA" top-left, tiny nav top-right, red F1 car doing a burnout with tyre smoke, "SF 16" below the car.
+3. **Heritage** — full-width black-and-white vintage F1 clip with film grain.
+4. **Car showcase** — "SPEED FORMULA" heading, clean side-profile car on red with floor reflection, "SF 16", then a split strip: Scuderia Formula crest (left) and the driver in racing gear (right).
+5. **Driver** — red motion-blur background, red helmet (No. 16) on a white card, huge "LECLERC" across the bottom.
+6. **Track** — the only light section: pale blue, car racing on track, yellow racing-line overlay, lap time 1:43.222.
+7. **Footer** — dark, minimal, fan-made disclaimer.
 
-- **Hero** — huge italic "SPEED FORMULA" typography, a red F1 car on a night track, "SF 16" tag, and a top-speed strip (352 km/h, 1000+ HP, 0–100 in 2.5 s).
-- **The Car** — side-profile showcase with animated spec counters (top speed, hybrid power, 0–100, cornering force) and aero / chassis / DRS feature notes.
-- **The Driver** — driver profile ("Charles") with a quote, bio, and career stats (wins, poles, podiums).
-- **Interactions** — scroll-reveal animations, animated stat counters, hero parallax, sticky nav, smooth scrolling, hover effects. No build step, no external dependencies.
+## Notes
 
-## Visuals
-
-All artwork is original, generated for this project and stored locally in `assets/`:
-
-- `assets/hero.webp` — red F1 car, three-quarter front view, night track
-- `assets/car-side.webp` — red F1 car, side profile on a deep red background
-- `assets/driver.webp` — driver in a red racing suit holding a red helmet
-
-No Ferrari trademarks or copyrighted photos are used.
-
-## Run it locally
-
-Just open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit http://localhost:8000
-
-## Deploy
-
-The site is deployed on GitHub Pages from the `main` branch root.
-
-## License
-
-MIT — free to use and adapt.
+- Static site: `index.html` + `style.css` + `script.js`, no build step, no external dependencies except Google Fonts (graceful offline fallback to system fonts).
+- All imagery is AI-generated original artwork stored locally in `assets/` — no Ferrari trademarks, no copyrighted photos. The crest is a generic shield with a rearing-horse silhouette drawn in-house as SVG.
+- Interactions: loader fade, scroll reveal, hero parallax, race-line draw-on-scroll, sticky nav.
